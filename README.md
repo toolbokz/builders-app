@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ROC Build — High-Conversion Homepage
 
-## Getting Started
+Single-page, mobile-first construction company site for **ROC Build** (Auckland).
 
-First, run the development server:
+Primary goal: phone calls + quote enquiries.
+
+## Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS (no component libraries)
+
+## Quick Start
+
+Install deps:
+
+```bash
+npm install
+```
+
+Run dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Start production server:
 
-## Learn More
+```bash
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/page.tsx` — Homepage sections (Hero → Footer)
+- `src/app/layout.tsx` — Global SEO metadata and document shell
+- `src/components/*` — Reusable UI components
+- `src/images/*` — Local site images used on the homepage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Images
 
-## Deploy on Vercel
+The homepage uses local images imported from `src/images/` with `next/image`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To swap imagery, replace files in `src/images/` (keep names the same) or update the imports in `src/app/page.tsx`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Quote Enquiries
+
+The “Get a Free Quote” form posts to a lightweight API route:
+
+- `src/app/api/quote/route.ts`
+
+Right now it logs submissions to the server console (placeholder for email/CRM integration).
+
+## Content & Branding
+
+- Business: ROC Build (Auckland-based)
+- Phone CTA: 022 676 8816 (click-to-call)
+- Address: 10 Waitati Place, New Windsor, Auckland
+
+## Notes
+
+- Tailwind styles live in `src/app/globals.css` and component classNames.
+- Only the homepage is implemented (no extra pages).
+# builders-app
