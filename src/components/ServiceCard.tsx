@@ -10,18 +10,14 @@ export function ServiceCard({
     icon?: ReactNode;
 }) {
     return (
-        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <div className="flex items-start gap-3">
-                {icon ? (
-                    <div className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400 ring-1 ring-orange-500/20">
-                        {icon}
-                    </div>
-                ) : null}
-                <div>
-                    <h3 className="text-base font-semibold tracking-tight">{title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-white/75">{description}</p>
+        <div className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:border-orange-500/30 hover:bg-white/[0.06]">
+            {icon ? (
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400 ring-1 ring-orange-500/20 transition-colors group-hover:bg-orange-500/15">
+                    {icon}
                 </div>
-            </div>
+            ) : null}
+            <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-white/60">{description}</p>
         </div>
     );
 }

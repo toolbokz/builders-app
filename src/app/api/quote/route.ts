@@ -10,11 +10,13 @@ export async function POST(request: Request) {
         );
     }
 
-    const { name, phone, message } = body as Record<string, unknown>;
+    const { name, phone, email, service, message } = body as Record<string, unknown>;
 
     const safe = {
         name: typeof name === "string" ? name.slice(0, 120) : "",
         phone: typeof phone === "string" ? phone.slice(0, 60) : "",
+        email: typeof email === "string" ? email.slice(0, 200) : "",
+        service: typeof service === "string" ? service.slice(0, 100) : "",
         message: typeof message === "string" ? message.slice(0, 1000) : "",
     };
 

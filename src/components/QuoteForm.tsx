@@ -8,9 +8,16 @@ type Status =
     | { type: "success" }
     | { type: "error"; message: string };
 
+const inputClasses =
+    "mt-1.5 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-orange-500/50 focus:outline-none focus:ring-2 focus:ring-orange-500/20";
+
+const labelClasses = "block text-sm font-medium text-white/70";
+
 export function QuoteForm() {
     const nameId = useId();
     const phoneId = useId();
+    const emailId = useId();
+    const serviceId = useId();
     const messageId = useId();
 
     const [status, setStatus] = useState<Status>({ type: "idle" });
@@ -18,10 +25,12 @@ export function QuoteForm() {
     async function onSubmit(formData: FormData) {
         const name = String(formData.get("name") ?? "").trim();
         const phone = String(formData.get("phone") ?? "").trim();
+        const email = String(formData.get("email") ?? "").trim();
+        const service = String(formData.get("service") ?? "").trim();
         const message = String(formData.get("message") ?? "").trim();
 
         if (!name || !phone) {
-            setStatus({ type: "error", message: "Please add your name and phone." });
+            setStatus({ type: "error", message: "Please add your name and phone number." });
             return;
         }
 
@@ -31,7 +40,7 @@ export function QuoteForm() {
             const res = await fetch("/api/quote", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name, phone, message }),
+                body: JSON.stringify({ name, phone, email, service, message }),
             });
 
             if (!res.ok) {
@@ -42,87 +51,137 @@ export function QuoteForm() {
         } catch {
             setStatus({
                 type: "error",
-                message: "Couldn’t send your request. Please call 022 676 8816.",
+                message: "Could not send your request. Please call 022 676 8816.",
             });
         }
+    }
+
+    if (status.type === "success") {
+        return (
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-green-500/20 bg-green-500/[0.04] p-10 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 text-green-400">
+                    <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold">Quote Request Sent</h3>
+                <p className="mt-2 text-sm text-white/60">
+                    Thanks for getting in touch. We&apos;ll review your enquiry and call you within 24 hours.
+                </p>
+            </div>
+        );
     }
 
     return (
         <form
             action={onSubmit}
-            className="mt-6 grid gap-3 rounded-xl border border-white/10 bg-neutral-950/40 p-4"
-            aria-label="Quote enquiry form"
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+            aria-label="Request a free quote"
         >
-            <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                    <label
-                        htmlFor={nameId}
-                        className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/70"
-                    >
-                        Name
-                    </label>
-                    <input
-                        id={nameId}
-                        name="name"
-                        autoComplete="name"
-                        className="mt-2 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                        placeholder="Your name"
-                    />
+            <h3 className="text-lg font-semibold tracking-tight">Request a Free Quote</h3>
+            <p className="mt-1 text-sm text-white/50">
+                Tell us about your project and we&apos;ll get back to you within 24 hours.
+            </p>
+
+            <div className="mt-6 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label htmlFor={nameId} className={labelClasses}>
+                            Name *
+                        </label>
+                        <input
+                            id={nameId}
+                            name="name"
+                            autoComplete="name"
+                            required
+                            className={inputClasses}
+                            placeholder="Your full name"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor={phoneId} className={labelClasses}>
+                            Phone *
+                        </label>
+                        <input
+                            id={phoneId}
+                            name="phone"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            required
+                            className={inputClasses}
+                            placeholder="022 000 0000"
+                        />
+                    </div>
                 </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label htmlFor={emailId} className={labelClasses}>
+                            Email
+                        </label>
+                        <input
+                            id={emailId}
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            className={inputClasses}
+                            placeholder="you@example.com"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor={serviceId} className={labelClasses}>
+                            Service
+                        </label>
+                        <select
+                            id={serviceId}
+                            name="service"
+                            className={inputClasses + " appearance-none"}
+                            defaultValue=""
+                        >
+                            <option value="" disabled>
+                                Select a service
+                            </option>
+                            <option>New Build</option>
+                            <option>Renovation</option>
+                            <option>Extension</option>
+                            <option>Kitchen or Bathroom</option>
+                            <option>Deck or Outdoor</option>
+                            <option>General Building</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div>
-                    <label
-                        htmlFor={phoneId}
-                        className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/70"
-                    >
-                        Phone
+                    <label htmlFor={messageId} className={labelClasses}>
+                        Project Details
                     </label>
-                    <input
-                        id={phoneId}
-                        name="phone"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        className="mt-2 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                        placeholder="022 676 8816"
+                    <textarea
+                        id={messageId}
+                        name="message"
+                        rows={4}
+                        className={inputClasses + " resize-none"}
+                        placeholder="Tell us about your project — scope, location, timeframe, budget range..."
                     />
                 </div>
             </div>
 
-            <div>
-                <label
-                    htmlFor={messageId}
-                    className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/70"
-                >
-                    What do you need?
-                </label>
-                <textarea
-                    id={messageId}
-                    name="message"
-                    rows={4}
-                    className="mt-2 w-full resize-none rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                    placeholder="Tell us about your project (renovation, extension, repairs, timeframe, location…)"
-                />
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-md bg-orange-500 px-4 py-3 text-sm font-semibold tracking-tight text-neutral-950 transition hover:bg-orange-400 active:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 disabled:opacity-60"
-                    disabled={status.type === "submitting" || status.type === "success"}
+                    disabled={status.type === "submitting"}
+                    className="inline-flex items-center justify-center rounded-lg bg-orange-500 px-6 py-3.5 text-sm font-semibold text-neutral-950 transition-colors hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 disabled:opacity-60"
                 >
-                    {status.type === "submitting"
-                        ? "Sending…"
-                        : status.type === "success"
-                            ? "Sent — we’ll call you"
-                            : "Get a Free Quote"}
+                    {status.type === "submitting" ? "Sending\u2026" : "Send Quote Request"}
                 </button>
 
-                <p className="text-xs text-white/65">
-                    {status.type === "error" ? (
-                        <span className="text-orange-300">{status.message}</span>
-                    ) : (
-                        "Prefer to talk? Call 022 676 8816."
-                    )}
-                </p>
+                {status.type === "error" ? (
+                    <p className="text-sm text-orange-300">{status.message}</p>
+                ) : (
+                    <p className="text-xs text-white/40">
+                        Prefer to talk? Call 022 676 8816
+                    </p>
+                )}
             </div>
         </form>
     );
